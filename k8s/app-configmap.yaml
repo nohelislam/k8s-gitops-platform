@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: incident-app
+data:
+  DB_HOST: "postgres-service"
