@@ -1,6 +1,6 @@
 app:
   name: incident-api
-  replicaCount: 2
+  replicaCount: 3
   image:
     repository: incident-api
     tag: v1
