@@ -1,0 +1,37 @@
+app:
+  name: incident-api
+  replicaCount: 2
+  image:
+    repository: incident-api
+    tag: v1
+    pullPolicy: IfNotPresent
+  service:
+    port: 80
+    targetPort: 8000
+  resources:
+    requests:
+      memory: "64Mi"
+      cpu: "50m"
+    limits:
+      memory: "128Mi"
+      cpu: "250m"
+
+postgres:
+  name: postgres
+  image: postgres:16-alpine
+  port: 5432
+  storage: 1Gi
+  storageClassName: local-path
+  secretName: postgres-secret
+  resources:
+    requests:
+      memory: "128Mi"
+      cpu: "100m"
+    limits:
+      memory: "256Mi"
+      cpu: "500m"
+
+ingress:
+  enabled: true
+  className: traefik
+  path: /
